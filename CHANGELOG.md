@@ -1,11 +1,14 @@
 # Changelog
 
-## [0.5.3] - 2026-11-20
+## [0.6.0] - Unreleased
 
 ### Compatibility
-- This branch is the `1.20.1-forge-sc2` compatibility line.
-- The Starcatcher dependency remains bounded to `[2.3,3)`.
-- Forge artifacts now use the `mc1.20.1-forge-sc2` classifier.
+- This branch is the `1.20.1-forge-sc3` compatibility line.
+- The Starcatcher dependency is bounded to `[3,4)`.
+- Forge artifacts use the `mc1.20.1-forge-sc3` classifier.
+- The source API port from Starcatcher 2.x to 3.x is tracked on this branch.
+
+## [0.5.3] - 2026-11-20
 
 ### Added
 - **新配置项「未钓过的鱼也生效」**（`allowOnUncaughtFish`）。  
