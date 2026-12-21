@@ -51,8 +51,8 @@ base {
     archivesName = mod_id
 }
 
-// The release artifact carries the platform in its name so the 1.20.1 Forge build and the
-// 1.21.1 NeoForge build can never collide: autofishs-<version>-forge.jar
+// The release artifact carries the Minecraft, loader, and Starcatcher API line in its name.
+// Example: autofishs-<version>-mc1.20.1-forge-sc3.jar
 tasks.named('jar', Jar).configure {
     archiveClassifier = "mc${minecraft_version}-${loader_id}-sc${starcatcher_api_major}"
 }
