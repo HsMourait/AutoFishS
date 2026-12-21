@@ -3,7 +3,7 @@ package com.autofishs.client;
 import com.autofishs.AutoFishS;
 import com.autofishs.AutoFishSConfig;
 import com.wdiscute.starcatcher.SCTags;
-import com.wdiscute.starcatcher.bobberentity.FishingBobEntity;
+import com.wdiscute.starcatcher.bobentity.FishingBobEntity;
 import com.wdiscute.starcatcher.minigame.FishingMinigameScreen;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;

@@ -36,7 +36,7 @@ Install only the artifact matching the Starcatcher major line in your instance. 
 
 The branch is the Starcatcher 3.x port line. Its dependency range is enforced in the generated `mods.toml`.
 
-This is an unreleased port branch. The current source still contains Starcatcher 2.x API references, so a release artifact will be published only after the SC3 source migration and runtime validation are complete.
+The Starcatcher 3.x source migration is complete and the branch builds successfully. Runtime validation with the full Starcatcher 3.x mod stack is still required before publishing a release.
 
 ## Notes
 

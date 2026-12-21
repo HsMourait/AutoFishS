@@ -4,12 +4,12 @@ import com.autofishs.AutoFishSConfig;
 import com.autofishs.AutoFishSConfig.AutoHitMode;
 import com.wdiscute.starcatcher.minigame.ActiveSweetSpot;
 import com.wdiscute.starcatcher.minigame.FishingMinigameScreen;
-import com.wdiscute.starcatcher.io.FishCaughtCounter;
-import com.wdiscute.starcatcher.io.attachments.FishingGuideAttachment;
+import com.wdiscute.starcatcher.data.FishCaughtCounter;
+import com.wdiscute.starcatcher.data.attachments.FishingGuideAttachment;
 import com.wdiscute.starcatcher.registry.sweetspotbehaviour.FreezeSweetSpotBehaviour;
 import com.wdiscute.starcatcher.registry.sweetspotbehaviour.TntSweetSpotBehaviour;
 import com.wdiscute.starcatcher.registry.sweetspotbehaviour.TreasureSweetSpotBehaviour;
-import com.wdiscute.starcatcher.tournament.TournamentOverlay;
+import com.wdiscute.starcatcher.tournament.TournamentLayer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -40,7 +40,7 @@ public final class MinigameAutoHitHandler
      * <p>
      * Implementation note: rather than forging a {@code FishingCompletedPayload} by hand, this
      * pushes {@code progress} past {@code hp}. Starcatcher's own success branch then runs
-     * ({@code FishingMinigameScreen:634} in 2.3.19) and sends exactly the packet a legitimate
+     * and sends exactly the packet a legitimate
      * clear would, including the follow-up {@code (-1, false, false, hits)} that
      * {@code onClose()} always emits. The server has nothing to notice.
      * <p>
@@ -126,7 +126,7 @@ public final class MinigameAutoHitHandler
 
         // Eligibility gates. The tournament one stays a source constant on purpose: it must not
         // be flippable from the config file or the config screen.
-        if (!ALLOW_IN_TOURNAMENT && TournamentOverlay.tournament != null)
+        if (!ALLOW_IN_TOURNAMENT && TournamentLayer.tournament != null)
         {
             assistState = AssistState.TOURNAMENT;
             return;
@@ -174,7 +174,7 @@ public final class MinigameAutoHitHandler
 
     private static boolean shouldHit(FishingMinigameScreen screen)
     {
-        float pointerPos = screen.getPointerPosPrecise();
+        float pointerPos = screen.getHandlePosPrecise();
         List<ActiveSweetSpot> spots = screen.getActiveSweetSpots();
 
         // 1. Only consider spots we are allowed to hit (skip negative spots unless enabled).
