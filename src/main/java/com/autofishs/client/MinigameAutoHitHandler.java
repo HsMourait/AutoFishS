@@ -12,7 +12,7 @@ import com.wdiscute.starcatcher.registry.sweetspotbehaviour.TreasureSweetSpotBeh
 import com.wdiscute.starcatcher.tournament.TournamentLayer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
@@ -221,8 +221,8 @@ public final class MinigameAutoHitHandler
     {
         for (String id : AutoFishSConfig.FISHING_BLACKLIST.get())
         {
-            ResourceLocation rl = ResourceLocation.tryParse(id);
-            if (rl != null && BuiltInRegistries.ITEM.get(rl) == stack.getItem())
+            Identifier rl = Identifier.tryParse(id);
+            if (rl != null && BuiltInRegistries.ITEM.getOptional(rl).orElse(null) == stack.getItem())
                 return true;
         }
         return false;
@@ -231,7 +231,7 @@ public final class MinigameAutoHitHandler
     /** True if the player has already caught this fish (present in the Starcatcher catalogue). */
     private static boolean isFishInCatalogue(Player player, ItemStack stack)
     {
-        Map<ResourceLocation, FishCaughtCounter> caught = FishingGuideAttachment.getFishesCaught(player);
+        Map<Identifier, FishCaughtCounter> caught = FishingGuideAttachment.getFishesCaught(player);
         return caught.containsKey(BuiltInRegistries.ITEM.getKey(stack.getItem()));
     }
 

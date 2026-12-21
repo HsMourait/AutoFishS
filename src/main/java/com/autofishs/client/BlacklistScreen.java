@@ -5,14 +5,15 @@ import com.wdiscute.starcatcher.Starcatcher;
 import com.wdiscute.starcatcher.fish.FishProperties;
 import net.minecraft.core.Registry;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
@@ -38,11 +39,8 @@ import java.util.Set;
  * {@code SCItems.ITEMS}, not in the bucketable-fish registry the tag is derived from.
  * {@code #minecraft:fishes} is still merged in so vanilla/modded fish remain selectable.
  * <p>
- * Note on {@code BuiltInRegistries.ITEM}: Forge marks it {@code @Deprecated} in favour of
- * {@code ForgeRegistries.ITEMS}, so javac emits a deprecation note for every use. We keep the
- * vanilla registry on purpose — it is the same API on 1.21.1 NeoForge (where it is no longer
- * deprecated and {@code ForgeRegistries} no longer exists), so this file stays portable across
- * the 1.20.1/1.21.1 split instead of being rewritten twice. The note is cosmetic.
+ * Note on {@code BuiltInRegistries.ITEM}: the vanilla registry is used deliberately so the item
+ * keys and tag checks follow the same code path as the Minecraft client in this branch.
  */
 public class BlacklistScreen extends Screen
 {
@@ -88,7 +86,8 @@ public class BlacklistScreen extends Screen
     {
         allItems.clear();
         allItems.addAll(collectCatchItems());
-        allItems.sort(Comparator.comparing(i -> i.getDescription().getString(), String.CASE_INSENSITIVE_ORDER));
+        allItems.sort(Comparator.comparing(i -> i.getName(i.getDefaultInstance()).getString(),
+                String.CASE_INSENSITIVE_ORDER));
 
         int boxWidth = Math.min(240, this.width - 2 * MARGIN);
         searchBox = new EditBox(this.font, (this.width - boxWidth) / 2, 26, boxWidth, 18,
@@ -135,7 +134,7 @@ public class BlacklistScreen extends Screen
         if (level != null)
         {
             Registry<FishProperties> registry =
-                    level.registryAccess().registryOrThrow(Starcatcher.FISH_REGISTRY_KEY);
+                    level.registryAccess().lookupOrThrow(Starcatcher.FISH_REGISTRY_KEY);
             for (FishProperties fp : registry)
             {
                 // Trophies are not fishing catches — they are awarded for progress, so they can
@@ -157,8 +156,8 @@ public class BlacklistScreen extends Screen
             items.addAll(CACHED_REGISTRY_ITEMS);
         }
 
-        // 2. Vanilla and other mods' fish. (Item#builtInRegistryHolder is deprecated in 1.20.1;
-        //    wrapAsHolder is the current way to test a tag on an Item.)
+        // 2. Vanilla and other mods' fish. wrapAsHolder is the current way to test a tag on an
+        // Item without relying on a deprecated holder accessor.
         for (Item item : BuiltInRegistries.ITEM)
         {
             if (BuiltInRegistries.ITEM.wrapAsHolder(item).is(ItemTags.FISHES))
@@ -188,7 +187,7 @@ public class BlacklistScreen extends Screen
         // "missingno" is Starcatcher's placeholder for "this fish has no minigame override item".
         // Compare by registry id rather than touching SCItems.MISSINGNO: that field's type
         // (neobackports DeferredItem) is not on our compile classpath.
-        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+        Identifier id = BuiltInRegistries.ITEM.getKey(item);
         if (id != null && id.equals(Starcatcher.rl("missingno")))
             return;
 
@@ -226,11 +225,11 @@ public class BlacklistScreen extends Screen
 
     private static Item itemOrNull(String id)
     {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
+        Identifier rl = Identifier.tryParse(id);
         if (rl == null)
             return null;
 
-        Item item = BuiltInRegistries.ITEM.get(rl);
+        Item item = BuiltInRegistries.ITEM.getOptional(rl).orElse(null);
         return item == Items.AIR ? null : item;
     }
 
@@ -242,7 +241,7 @@ public class BlacklistScreen extends Screen
         for (Item item : allItems)
         {
             if (query.isEmpty()
-                    || item.getDescription().getString().toLowerCase(Locale.ROOT).contains(query)
+                    || item.getName(item.getDefaultInstance()).getString().toLowerCase(Locale.ROOT).contains(query)
                     || itemId(item).toLowerCase(Locale.ROOT).contains(query))
             {
                 filteredItems.add(item);
@@ -312,19 +311,19 @@ public class BlacklistScreen extends Screen
     // ------------------------------------------------------------------ render
 
     @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks)
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks)
     {
-        // 1.21.1 draws the background from inside Screen#render, and for in-world screens that
+        // 26.x draws the background from inside Screen#extractRenderState, and for in-world screens that
         // means renderBlurredBackground -> processBlurEffect + bindWrite, a post-effect that
-        // repaints the whole frame buffer. Calling renderBackground ourselves and then letting
-        // super.render call it a second time put that blur on top of the grid, so the whole list
+        // repaints the whole frame buffer. Calling the background extraction ourselves and then
+        // letting the parent extract it a second time put that blur on top of the grid, so the whole list
         // ended up looking like part of the frosted backdrop while the widgets (drawn afterwards)
-        // stayed crisp. Let super.render do the background and draw our layer above it instead --
+        // stayed crisp. Let the parent extraction do the background and draw our layer above it --
         // the same order vanilla's AbstractContainerScreen uses.
-        super.render(guiGraphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
 
-        guiGraphics.drawCenteredString(this.font, this.title, this.width / 2, 8, COLOR_TITLE);
-        guiGraphics.drawCenteredString(this.font,
+        guiGraphics.centeredText(this.font, this.title, this.width / 2, 8, COLOR_TITLE);
+        guiGraphics.centeredText(this.font,
                 Component.translatable("autofishs.blacklist.count", blacklisted.size(), allItems.size()),
                 this.width / 2, 46, COLOR_SUBTITLE);
 
@@ -353,24 +352,24 @@ public class BlacklistScreen extends Screen
                     hovered = item;
                 }
 
-                guiGraphics.renderItem(item.getDefaultInstance(), x + 1, y + 1);
+                guiGraphics.item(item.getDefaultInstance(), x + 1, y + 1);
             }
         }
 
         guiGraphics.disableScissor();
 
         if (hovered != null)
-            guiGraphics.renderTooltip(this.font, hovered.getDefaultInstance(), mouseX, mouseY);
+            guiGraphics.setTooltipForNextFrame(this.font, hovered.getDefaultInstance(), mouseX, mouseY);
     }
 
     // ------------------------------------------------------------------ input
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button)
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick)
     {
-        if (button == 0)
+        if (event.button() == 0)
         {
-            int index = slotIndexAt(mouseX, mouseY);
+            int index = slotIndexAt(event.x(), event.y());
             if (index >= 0)
             {
                 AutoFishSConfig.toggleBlacklist(itemId(filteredItems.get(index)));
@@ -379,7 +378,7 @@ public class BlacklistScreen extends Screen
             }
         }
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override

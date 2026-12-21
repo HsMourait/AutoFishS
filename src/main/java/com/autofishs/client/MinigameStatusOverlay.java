@@ -5,7 +5,7 @@ import com.autofishs.client.MinigameAutoHitHandler.AssistState;
 import com.wdiscute.starcatcher.minigame.ActiveSweetSpot;
 import com.wdiscute.starcatcher.minigame.FishingMinigameScreen;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
@@ -40,7 +40,7 @@ public final class MinigameStatusOverlay
 
     private MinigameStatusOverlay() {}
 
-    public static void render(GuiGraphics guiGraphics, FishingMinigameScreen screen)
+    public static void render(GuiGraphicsExtractor guiGraphics, FishingMinigameScreen screen)
     {
         if (!AutoFishSConfig.SHOW_STATUS_OVERLAY.get())
             return;
@@ -74,16 +74,16 @@ public final class MinigameStatusOverlay
 
         int textX = x + PAD;
         int textY = y + PAD;
-        guiGraphics.drawString(font, mode, textX, textY, COLOR_TEXT, false);
+        guiGraphics.text(font, mode, textX, textY, COLOR_TEXT, false);
         textY += LINE;
-        guiGraphics.drawString(font, progress, textX, textY, COLOR_TEXT, false);
+        guiGraphics.text(font, progress, textX, textY, COLOR_TEXT, false);
         textY += LINE;
         if (nearest != null)
         {
-            guiGraphics.drawString(font, nearest, textX, textY, COLOR_TEXT, false);
+            guiGraphics.text(font, nearest, textX, textY, COLOR_TEXT, false);
             textY += LINE;
         }
-        guiGraphics.drawString(font, state, textX, textY, stateColor(MinigameAutoHitHandler.assistState()), false);
+        guiGraphics.text(font, state, textX, textY, stateColor(MinigameAutoHitHandler.assistState()), false);
     }
 
     /** Angular gap from the pointer to the closest sweet spot, or null when there is none. */

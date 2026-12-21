@@ -34,7 +34,7 @@ This branch targets Minecraft 26.1.2 on NeoForge and Starcatcher 3.x.
 
 Install only the artifact matching the Starcatcher major line in your instance. Do not install this file together with the SC2 build.
 
-This branch has the 26.1.2 NeoForge and Starcatcher 3.x build configuration. The Minecraft 26.x source migration and runtime validation are still required before publishing a release.
+The Minecraft 26.x source migration is complete and a clean Gradle build has been verified. Runtime validation in a 26.1.2 client instance is still required before publishing a release.
 
 ## Notes
 

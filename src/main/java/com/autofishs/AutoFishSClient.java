@@ -9,7 +9,7 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 /**
  * Client-side MOD-bus setup for AutoFishS.
  */
-@EventBusSubscriber(modid = AutoFishS.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = AutoFishS.MOD_ID, value = Dist.CLIENT)
 public class AutoFishSClient
 {
     @SubscribeEvent

@@ -2,7 +2,7 @@ package com.autofishs.client;
 
 import com.autofishs.AutoFishSConfig;
 import com.autofishs.AutoFishSConfig.AutoHitMode;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -50,7 +50,7 @@ public class AutoFishSConfigScreen extends Screen
 
     private int scrollOffset = 0;
     private int maxScroll = 0;
-    /** Vertical bounds of the scrollable band; rows are clipped to it in render(). */
+    /** Vertical bounds of the scrollable band; rows are clipped to it in extractRenderState(). */
     private int contentTop = 0;
     private int contentBottom = 0;
 
@@ -214,8 +214,9 @@ public class AutoFishSConfigScreen extends Screen
     private void addEntry(AbstractWidget w, int baseY)
     {
         // Children only, deliberately not renderables: the rows are drawn by hand inside the
-        // scroll clip in render(). Registering them as renderables would let super.render draw
-        // them a second time, unclipped, which is what used to slide them over the Back button.
+        // scroll clip in extractRenderState(). Registering them as renderables would let the
+        // parent screen draw them a second time, unclipped, which is what used to slide them over
+        // the Back button.
         this.addWidget(w);
         entries.add(new Entry(w, baseY));
     }
@@ -227,19 +228,20 @@ public class AutoFishSConfigScreen extends Screen
             int rowY = e.baseY() - scrollOffset;
             e.widget().setY(rowY);
             // Rows that fall entirely outside the band are hidden outright so they cannot swallow
-            // clicks while invisible; partially visible rows are cut by the scissor in render().
+            // clicks while invisible; partially visible rows are cut by the scissor in
+            // extractRenderState().
             e.widget().visible = rowY + 20 > contentTop && rowY < contentBottom;
         }
     }
 
     @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks)
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks)
     {
-        // 1.21.1 draws the background from inside Screen#render, and for in-world screens that
+        // 26.x draws the background from inside Screen#extractRenderState, and for in-world screens that
         // means the blur post-effect. Painting the section headers before that call buried them
         // under the blur -- the same bug the blacklist screen had. Background first, our labels
         // on top of it.
-        super.render(guiGraphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
 
         // Everything that scrolls lives inside this clip, so rows are cut off at the divider
         // instead of sliding over the fixed Back button.
@@ -251,13 +253,13 @@ public class AutoFishSConfigScreen extends Screen
             if (headerY < contentTop - HEADER_H || headerY > contentBottom)
                 continue;
 
-            guiGraphics.drawString(this.font, Component.translatable(header.key()),
+            guiGraphics.text(this.font, Component.translatable(header.key()),
                     this.width / 2 - ROW_W / 2, headerY, COLOR_HEADER, false);
         }
 
         for (Entry e : entries)
         {
-            e.widget().render(guiGraphics, mouseX, mouseY, partialTicks);
+            e.widget().extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
         }
 
         guiGraphics.disableScissor();

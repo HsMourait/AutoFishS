@@ -5,6 +5,8 @@ import com.autofishs.AutoFishSConfig;
 import com.autofishs.AutoFishSConfig.AutoHitMode;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.MouseButtonInfo;
 import net.neoforged.fml.ModList;
 
 import java.lang.reflect.Field;
@@ -93,7 +95,8 @@ public final class FishingOverhaulAutoHitHandler
             // by up to a frame; a click that lands outside the zone costs a miss penalty, so we
             // do not want to re-fire every tick.
             hitCooldown = Math.max(0, (int) Math.ceil(AutoFishSConfig.HIT_INTERVAL_SECONDS.get() * 20) - 1);
-            ((Screen) mc.screen).mouseClicked(0, 0, 0);
+            ((Screen) mc.screen).mouseClicked(
+                    new MouseButtonEvent(0, 0, new MouseButtonInfo(0, 0)), false);
         }
     }
 

@@ -33,7 +33,7 @@ public class AutoFishS
 
         // Guarded by an explicit dist check so the client-only Client class is never
         // loaded on the dedicated server.
-        if (FMLEnvironment.dist == Dist.CLIENT)
+        if (FMLEnvironment.getDist() == Dist.CLIENT)
         {
             Client.init(modContainer);
         }

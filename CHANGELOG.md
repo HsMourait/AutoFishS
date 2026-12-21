@@ -6,7 +6,7 @@
 - This branch is the `26.1.2-neoforge-sc3` compatibility line.
 - The Starcatcher dependency is bounded to `[3,4)`.
 - NeoForge artifacts use the `mc26.1.2-neoforge-sc3` classifier.
-- Minecraft 26.x source migration and runtime validation remain to be completed.
+- Minecraft 26.x source migration is complete and the clean Gradle build passes. Runtime validation in a 26.1.2 client instance remains before release.
 
 ## [0.5.3] - 2026-11-20
 
