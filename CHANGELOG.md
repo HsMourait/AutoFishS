@@ -2,6 +2,11 @@
 
 ## [0.5.3] - 2026-11-20
 
+### Compatibility
+- This branch is the `1.20.1-forge-sc2` compatibility line.
+- The Starcatcher dependency remains bounded to `[2.3,3)`.
+- Forge artifacts now use the `mc1.20.1-forge-sc2` classifier.
+
 ### Added
 - **新配置项「未钓过的鱼也生效」**（`allowOnUncaughtFish`）。  
   开启后，即使正在钓的鱼还没记录进钓鱼图鉴，小游戏自动命中同样生效；  
