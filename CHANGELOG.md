@@ -3,10 +3,10 @@
 ## [0.6.0] - Unreleased
 
 ### Compatibility
-- This branch is the `1.21.1-neoforge-sc3` compatibility line.
+- This branch is the `26.1.2-neoforge-sc3` compatibility line.
 - The Starcatcher dependency is bounded to `[3,4)`.
-- NeoForge artifacts use the `mc1.21.1-neoforge-sc3` classifier.
-- The source API port from Starcatcher 2.x to 3.x is complete and the branch builds successfully.
+- NeoForge artifacts use the `mc26.1.2-neoforge-sc3` classifier.
+- Minecraft 26.x source migration and runtime validation remain to be completed.
 
 ## [0.5.3] - 2026-11-20
 

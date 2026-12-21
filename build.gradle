@@ -19,21 +19,16 @@ base {
 }
 
 // The release artifact carries the Minecraft, loader, and Starcatcher API line in its name.
-// Example: autofishs-<version>-mc1.21.1-neoforge-sc2.jar
+// Example: autofishs-<version>-mc26.1.2-neoforge-sc3.jar
 tasks.named('jar', Jar).configure {
     archiveClassifier = "mc${minecraft_version}-${loader_id}-sc${starcatcher_api_major}"
 }
 
-// NeoForge 1.21.1 runs on Java 21.
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+// Minecraft 26.1.2 runs on Java 25.
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
     version = project.neoforge_version
-
-    parchment {
-        mappingsVersion = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
-    }
 
     accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
 
@@ -74,9 +69,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
     var replaceProperties = [
             minecraft_version      : minecraft_version,
             minecraft_version_range: minecraft_version_range,
-            neoforge_version       : neoforge_version,
             neoforge_version_range : neoforge_version_range,
-            loader_version_range   : loader_version_range,
             mod_id                 : mod_id,
             mod_name               : mod_name,
             mod_license            : mod_license,
