@@ -2,14 +2,13 @@ package com.autofishs.client;
 
 import com.autofishs.AutoFishSConfig;
 import com.wdiscute.starcatcher.Starcatcher;
-import com.wdiscute.starcatcher.registry.FishProperties;
+import com.wdiscute.starcatcher.fish.FishProperties;
+import net.minecraft.core.Registry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -17,6 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
@@ -140,11 +140,14 @@ public class BlacklistScreen extends Screen
             {
                 // Trophies are not fishing catches — they are awarded for progress, so they can
                 // never show up as a minigame target and have no business being blacklistable.
-                if (fp.catchInfo().fishEntryType() == FishProperties.CatchInfo.FishEntryType.TROPHY)
+                if (fp.catchInfo().fishEntryType() == com.wdiscute.starcatcher.fish.CatchInfo.FishEntryType.TROPHY)
                     continue;
 
-                addIfReal(items, fp.catchInfo().fish());
-                addIfReal(items, fp.catchInfo().overrideMinigameWith());
+                // MaybeStack is bundled by Starcatcher and is not exposed on this compile
+                // classpath. Read its two item accessors reflectively so the SC3 port stays
+                // compatible with the host's bundled dependency layout.
+                addIfReal(items, maybeStackToItemStack(catchInfoValue(fp, "fish")));
+                addIfReal(items, maybeStackToItemStack(catchInfoValue(fp, "overrideMinigameWith")));
             }
             CACHED_REGISTRY_ITEMS.clear();
             CACHED_REGISTRY_ITEMS.addAll(items);
@@ -173,12 +176,12 @@ public class BlacklistScreen extends Screen
         return new ArrayList<>(items);
     }
 
-    private static void addIfReal(Set<Item> out, Holder<Item> holder)
+    private static void addIfReal(Set<Item> out, ItemStack stack)
     {
-        if (holder == null)
+        if (stack == null || stack.isEmpty())
             return;
 
-        Item item = holder.value();
+        Item item = stack.getItem();
         if (item == null || item == Items.AIR)
             return;
 
@@ -190,6 +193,35 @@ public class BlacklistScreen extends Screen
             return;
 
         out.add(item);
+    }
+
+    private static Object catchInfoValue(FishProperties fp, String accessor)
+    {
+        try
+        {
+            Object catchInfo = fp.catchInfo();
+            return catchInfo.getClass().getMethod(accessor).invoke(catchInfo);
+        }
+        catch (ReflectiveOperationException e)
+        {
+            return null;
+        }
+    }
+
+    private static ItemStack maybeStackToItemStack(Object maybeStack)
+    {
+        if (maybeStack == null)
+            return ItemStack.EMPTY;
+
+        try
+        {
+            Object stack = maybeStack.getClass().getMethod("toStack").invoke(maybeStack);
+            return stack instanceof ItemStack itemStack ? itemStack : ItemStack.EMPTY;
+        }
+        catch (ReflectiveOperationException e)
+        {
+            return ItemStack.EMPTY;
+        }
     }
 
     private static Item itemOrNull(String id)

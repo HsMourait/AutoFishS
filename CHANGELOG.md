@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.0] - Unreleased
+
+### Compatibility
+- This branch is the `1.21.1-neoforge-sc3` compatibility line.
+- The Starcatcher dependency is bounded to `[3,4)`.
+- NeoForge artifacts use the `mc1.21.1-neoforge-sc3` classifier.
+- The source API port from Starcatcher 2.x to 3.x is complete and the branch builds successfully.
+
 ## [0.5.3] - 2026-11-20
 
 ### Compatibility

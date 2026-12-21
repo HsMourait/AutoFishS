@@ -26,13 +26,15 @@ A fishing helper mod for Starcatcher.
 
 ## Compatibility
 
-This branch targets Minecraft 1.21.1 on NeoForge and Starcatcher 2.x.
+This branch targets Minecraft 1.21.1 on NeoForge and Starcatcher 3.x.
 
 | Minecraft | Loader | Starcatcher | Branch | Artifact classifier |
 | --- | --- | --- | --- | --- |
-| 1.21.1 | NeoForge | 2.3.x | `1.21.1-neoforge-sc2` | `mc1.21.1-neoforge-sc2` |
+| 1.21.1 | NeoForge | 3.3.x | `1.21.1-neoforge-sc3` | `mc1.21.1-neoforge-sc3` |
 
-Install only the artifact matching the Starcatcher major line in your instance.
+Install only the artifact matching the Starcatcher major line in your instance. Do not install this file together with the SC2 build.
+
+The Starcatcher 3.x source migration is complete and the branch builds successfully. Runtime validation with the full Starcatcher 3.x mod stack is still required before publishing a release.
 
 ## Notes
 
