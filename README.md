@@ -24,6 +24,16 @@ A fishing helper mod for Starcatcher.
 - **Click frozen/explosive spots**: off by default (they penalize progress / freeze the pointer)
 - **Fishing blacklist**: toggle in the F7 screen; red slots = blacklisted
 
+## Compatibility
+
+This branch targets Minecraft 1.21.1 on NeoForge and Starcatcher 2.x.
+
+| Minecraft | Loader | Starcatcher | Branch | Artifact classifier |
+| --- | --- | --- | --- | --- |
+| 1.21.1 | NeoForge | 2.3.x | `1.21.1-neoforge-sc2` | `mc1.21.1-neoforge-sc2` |
+
+Install only the artifact matching the Starcatcher major line in your instance.
+
 ## Notes
 
 - Does not activate during **tournaments**, nor does it apply to fish you haven't **unlocked** yet. May affect vanilla fishing rod behavior.
