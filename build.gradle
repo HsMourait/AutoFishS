@@ -19,7 +19,7 @@ base {
 }
 
 // The release artifact carries the Minecraft, loader, and Starcatcher API line in its name.
-// Example: autofishs-<version>-mc1.21.1-neoforge-sc2.jar
+// Example: autofishs-<version>-mc1.21.1-neoforge-sc3.jar
 tasks.named('jar', Jar).configure {
     archiveClassifier = "mc${minecraft_version}-${loader_id}-sc${starcatcher_api_major}"
 }
