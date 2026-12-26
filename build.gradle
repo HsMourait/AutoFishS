@@ -1,7 +1,7 @@
 plugins {
     id 'idea'
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev' version '2.0.151'
 }
 
 version = mod_version
@@ -19,12 +19,12 @@ base {
 }
 
 // The release artifact carries the Minecraft, loader, and Starcatcher API line in its name.
-// Example: autofishs-<version>-mc26.1.2-neoforge-sc3.jar
+// Example: autofishs-<version>-mc26.4.1-neoforge-sc3.jar
 tasks.named('jar', Jar).configure {
     archiveClassifier = "mc${minecraft_version}-${loader_id}-sc${starcatcher_api_major}"
 }
 
-// Minecraft 26.1.2 runs on Java 25.
+// Minecraft 26.4.1 runs on Java 25.
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
@@ -50,6 +50,9 @@ neoForge {
 }
 
 dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
     // Compile-time access to Starcatcher (client-side only, never bundled into our jar).
     // NeoForge 1.20.5+ publishes mods compiled against official Mojang names (the SRG
     // reobfuscation step was removed), so a plain compileOnly of the production jar is
@@ -62,6 +65,24 @@ dependencies {
     // they must NOT be declared here - doing so shadows the bundled versions and breaks
     // Starcatcher's version constraints (e.g. it requires libtooltips [1.6,1.9)).
     runtimeOnly "maven.modrinth:starcatcher:${starcatcher_version}"
+}
+
+// javac needs the interface implemented by SC 5+ bobbers. Use the host's
+// exact nested wdUtils version, without adding a second runtime copy.
+configurations { starcatcherArchive { transitive = false } }
+def extractHostUtils = tasks.register('extractHostUtils', Sync) {
+    from({ zipTree(configurations.starcatcherArchive.singleFile) }) {
+        include 'META-INF/jarjar/wdUtils*.jar'
+    }
+    into layout.buildDirectory.dir('host-compile')
+}
+dependencies {
+    starcatcherArchive "maven.modrinth:starcatcher:${starcatcher_version}"
+    compileOnly files(extractHostUtils).asFileTree.matching { include '**/*.jar' }
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
 }
 
 // Expands ${...} placeholders in the metadata template.

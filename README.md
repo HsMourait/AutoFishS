@@ -26,15 +26,9 @@ A fishing helper mod for Starcatcher.
 
 ## Compatibility
 
-This branch targets Minecraft 26.1.2 on NeoForge and Starcatcher 3.x.
+Minecraft 26.4.1 (NeoForge) · Starcatcher [5,7) · AutoFishS 0.7.0
 
-| Minecraft | Loader | Starcatcher | Branch | Artifact classifier |
-| --- | --- | --- | --- | --- |
-| 26.1.2 | NeoForge | 3.3.x | `26.1.2-neoforge-sc3` | `mc26.1.2-neoforge-sc3` |
-
-Install only the artifact matching the Starcatcher major line in your instance. Do not install this file together with the SC2 build.
-
-The Minecraft 26.x source migration is complete and a clean Gradle build has been verified. Runtime validation in a 26.1.2 client instance is still required before publishing a release.
+Install one AutoFishS build and the matching Starcatcher release with its required dependencies. The default build targets Starcatcher 6.2. Run gradlew build with `-Pstarcatcher_version=<full Modrinth version>` to check a different host. Client gameplay still needs validation.
 
 ## Notes
 

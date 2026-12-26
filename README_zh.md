@@ -22,15 +22,9 @@
 
 ## 兼容性
 
-此分支面向 Minecraft 26.1.2 NeoForge 和捕星者 3.x。
+Minecraft 26.4.1（NeoForge） · 捕星者 [5,7) · AutoFishS 0.7.0
 
-| Minecraft | 加载器 | 捕星者 | 分支 | 构建产物 classifier |
-| --- | --- | --- | --- | --- |
-| 26.1.2 | NeoForge | 3.3.x | `26.1.2-neoforge-sc3` | `mc26.1.2-neoforge-sc3` |
-
-请根据整合包中的捕星者大版本选择对应文件。此文件不能和 SC2 文件同时安装。
-
-此分支已经完成 Minecraft 26.x 源码适配，并已通过 Gradle 干净构建。发布前仍需要在 26.1.2 客户端实例中进行实机验证。
+只安装一个与游戏版本匹配的 AutoFishS，并单独安装捕星者及其前置。默认使用捕星者 6.2 编译。可在 gradlew build 后追加 `-Pstarcatcher_version=<Modrinth 完整版本号>` 验证其他版本。发布前仍需在客户端验证钓鱼流程。
 
 ## 注意事项
 - 不会在**锦标赛**中启用；也不会对**未解锁的鱼**生效。有可能影响原版钓竿的行为。
