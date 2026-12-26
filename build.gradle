@@ -8,6 +8,7 @@ version = mod_version
 group = mod_group_id
 
 repositories {
+    mavenCentral()
     maven {
         name = "NeoBackports"
         url = "https://nikdo53.github.io/NeoBackports"
@@ -31,6 +32,9 @@ obfuscation {
 }
 
 dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
     // compile-time access to starcatcher classes (client-side only).
     // Sourced from the Modrinth maven (repository 'Modrinth' above); the mod* configurations
     // deobfuscate the production jar for us, so no local source checkout is required.
@@ -38,13 +42,35 @@ dependencies {
     // dev run classpath so the host mod is present at runtime, NOT bundled into our jar
     modLocalRuntime "maven.modrinth:starcatcher:${starcatcher_version}"
 
-    // starcatcher jarJars these mod dependencies. Declared explicitly so a dev run has them
-    // deobfuscated on the classpath (not needed for the released jar - they are compileOnly
-    // via starcatcher and never bundled).
-    modLocalRuntime "net.nikdo53:NeoBackports:${neobackports_version}"
-    modLocalRuntime "maven.modrinth:tiny-multiblock-lib:forge-1.20.1-${tiny_multiblock_lib_version}"
-    modLocalRuntime "maven.modrinth:libtooltips:2.1-FORGE-1.20.1"
-    modLocalRuntime "maven.modrinth:wds-selling-bin:1.4.3-FORGE-1.20.1"
+    // Forge development runs need the external dependencies declared in the host's mods.toml.
+    if (starcatcher_version.startsWith("3.")) {
+        modLocalRuntime "net.nikdo53:NeoBackports:1.2.5"
+        modLocalRuntime "maven.modrinth:tiny-multiblock-lib:forge-1.20.1-3.2.0"
+        modLocalRuntime "maven.modrinth:libtooltips:2.1-FORGE-1.20.1"
+        modLocalRuntime "maven.modrinth:wds-selling-bin:1.4.3-FORGE-1.20.1"
+    } else {
+        modLocalRuntime "maven.modrinth:libtooltips:4.0-FORGE-1.20.1"
+        modLocalRuntime "maven.modrinth:wds-selling-bin:2.2-FORGE-1.20.1"
+        modLocalRuntime "maven.modrinth:fancytabsections:7.0-FORGE-1.20.1"
+    }
+}
+
+// javac needs the interface implemented by SC 5+ bobbers. Use the host's
+// exact nested wdUtils version, without adding a second runtime copy.
+configurations { starcatcherArchive { transitive = false } }
+def extractHostUtils = tasks.register('extractHostUtils', Sync) {
+    from({ zipTree(configurations.starcatcherArchive.singleFile) }) {
+        include 'META-INF/jarjar/wdUtils*.jar'
+    }
+    into layout.buildDirectory.dir('host-compile')
+}
+dependencies {
+    starcatcherArchive "maven.modrinth:starcatcher:${starcatcher_version}"
+    compileOnly files(extractHostUtils).asFileTree.matching { include '**/*.jar' }
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
 }
 
 base {

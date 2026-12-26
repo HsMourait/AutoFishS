@@ -26,17 +26,9 @@ A fishing helper mod for Starcatcher.
 
 ## Compatibility
 
-This branch targets Minecraft 1.20.1 on Forge and Starcatcher 3.x.
+Minecraft 1.20.1 (Forge) · Starcatcher [3,7) · AutoFishS 0.7.0
 
-| Minecraft | Loader | Starcatcher | Branch | Artifact classifier |
-| --- | --- | --- | --- | --- |
-| 1.20.1 | Forge | 3.3.x | `1.20.1-forge-sc3` | `mc1.20.1-forge-sc3` |
-
-Install only the artifact matching the Starcatcher major line in your instance. Do not install this file together with the SC2 build.
-
-The branch is the Starcatcher 3.x port line. Its dependency range is enforced in the generated `mods.toml`.
-
-The Starcatcher 3.x source migration is complete and the branch builds successfully. Runtime validation with the full Starcatcher 3.x mod stack is still required before publishing a release.
+Install one AutoFishS build and the matching Starcatcher release with its required dependencies. The default build targets Starcatcher 6.2. Run gradlew build with `-Pstarcatcher_version=<full Modrinth version>` to check a different host. Client gameplay still needs validation.
 
 ## Notes
 
