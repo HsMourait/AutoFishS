@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.0] - Unreleased
+
+- Target Minecraft 26.4 (NeoForge) with Starcatcher [5,6). Default host is 5.4.
+- Read the synchronized bite signal across the bobber API change.
+- Respect disabled spots, modifier restrictions and dynamic hitboxes in both auto-hit modes.
+
 ## [0.6.0] - Unreleased
 
 ### Compatibility

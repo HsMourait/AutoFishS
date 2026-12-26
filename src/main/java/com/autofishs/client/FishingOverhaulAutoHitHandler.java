@@ -42,9 +42,9 @@ public final class FishingOverhaulAutoHitHandler
     {
         Minecraft mc = Minecraft.getInstance();
 
-        boolean foMinigameOpen = mc.screen != null
+        boolean foMinigameOpen = mc.gui.screen() != null
                 && initReflection()
-                && minigameClass.isInstance(mc.screen);
+                && minigameClass.isInstance(mc.gui.screen());
 
         if (!foMinigameOpen)
         {
@@ -57,9 +57,9 @@ public final class FishingOverhaulAutoHitHandler
             return;
 
         // Fresh cooldown for each new minigame instance.
-        if (mc.screen != lastScreen)
+        if (mc.gui.screen() != lastScreen)
         {
-            lastScreen = mc.screen;
+            lastScreen = mc.gui.screen();
             hitCooldown = 0;
         }
 
@@ -74,9 +74,9 @@ public final class FishingOverhaulAutoHitHandler
         float critChance;
         try
         {
-            fishDeg = fishDegField.getFloat(mc.screen);
-            catchChance = catchChanceField.getFloat(mc.screen);
-            critChance = critChanceField.getFloat(mc.screen);
+            fishDeg = fishDegField.getFloat(mc.gui.screen());
+            catchChance = catchChanceField.getFloat(mc.gui.screen());
+            critChance = critChanceField.getFloat(mc.gui.screen());
         }
         catch (IllegalAccessException e)
         {
@@ -95,7 +95,7 @@ public final class FishingOverhaulAutoHitHandler
             // by up to a frame; a click that lands outside the zone costs a miss penalty, so we
             // do not want to re-fire every tick.
             hitCooldown = Math.max(0, (int) Math.ceil(AutoFishSConfig.HIT_INTERVAL_SECONDS.get() * 20) - 1);
-            ((Screen) mc.screen).mouseClicked(
+            ((Screen) mc.gui.screen()).mouseClicked(
                     new MouseButtonEvent(0, 0, new MouseButtonInfo(0, 0)), false);
         }
     }

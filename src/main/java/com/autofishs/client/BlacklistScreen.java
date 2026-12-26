@@ -15,7 +15,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.util.Mth;
+
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -270,7 +270,7 @@ public class BlacklistScreen extends Screen
     private void layout()
     {
         int availableWidth = Math.max(STEP, this.width - 2 * MARGIN);
-        columns = Mth.clamp(availableWidth / STEP, 1, MAX_COLUMNS);
+        columns = Math.clamp(availableWidth / STEP, 1, MAX_COLUMNS);
         gridLeft = (this.width - columns * STEP) / 2;
 
         int availableHeight = Math.max(STEP, this.height - GRID_TOP - BOTTOM_RESERVED);
@@ -280,7 +280,7 @@ public class BlacklistScreen extends Screen
 
         int totalRows = (filteredItems.size() + columns - 1) / columns;
         maxScrollRows = Math.max(0, totalRows - visibleRows);
-        scrollRows = Mth.clamp(scrollRows, 0, maxScrollRows);
+        scrollRows = Math.clamp(scrollRows, 0, maxScrollRows);
     }
 
     /**
@@ -311,7 +311,7 @@ public class BlacklistScreen extends Screen
     // ------------------------------------------------------------------ render
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks)
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics)
     {
         // 26.x draws the background from inside Screen#extractRenderState, and for in-world screens that
         // means renderBlurredBackground -> processBlurEffect + bindWrite, a post-effect that
@@ -320,7 +320,9 @@ public class BlacklistScreen extends Screen
         // ended up looking like part of the frosted backdrop while the widgets (drawn afterwards)
         // stayed crisp. Let the parent extraction do the background and draw our layer above it --
         // the same order vanilla's AbstractContainerScreen uses.
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(guiGraphics);
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
 
         guiGraphics.centeredText(this.font, this.title, this.width / 2, 8, COLOR_TITLE);
         guiGraphics.centeredText(this.font,
@@ -388,7 +390,7 @@ public class BlacklistScreen extends Screen
             return false;
 
         int before = scrollRows;
-        scrollRows = Mth.clamp(scrollRows - (int) Math.round(scrollY), 0, maxScrollRows);
+        scrollRows = Math.clamp(scrollRows - (int) Math.round(scrollY), 0, maxScrollRows);
         return scrollRows != before;
     }
 
@@ -402,7 +404,7 @@ public class BlacklistScreen extends Screen
     @Override
     public void onClose()
     {
-        this.minecraft.setScreen(parent);
+        this.minecraft.gui.setScreen(parent);
     }
 
     @Override

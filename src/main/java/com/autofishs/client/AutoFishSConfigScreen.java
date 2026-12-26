@@ -8,7 +8,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -161,7 +161,7 @@ public class AutoFishSConfigScreen extends Screen
         contentTop = Math.max(20, this.height / 6);
         contentBottom = backY - CONTENT_GAP;
         maxScroll = Math.max(0, y - contentBottom);
-        scrollOffset = Mth.clamp(scrollOffset, 0, maxScroll);
+        scrollOffset = Math.clamp(scrollOffset, 0, maxScroll);
         layout();
 
         addRenderableWidget(Button.builder(CommonComponents.GUI_BACK, b -> this.onClose())
@@ -230,18 +230,18 @@ public class AutoFishSConfigScreen extends Screen
             // Rows that fall entirely outside the band are hidden outright so they cannot swallow
             // clicks while invisible; partially visible rows are cut by the scissor in
             // extractRenderState().
-            e.widget().visible = rowY + 20 > contentTop && rowY < contentBottom;
+            e.widget().setVisible(rowY + 20 > contentTop && rowY < contentBottom);
         }
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks)
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics)
     {
         // 26.x draws the background from inside Screen#extractRenderState, and for in-world screens that
         // means the blur post-effect. Painting the section headers before that call buried them
         // under the blur -- the same bug the blacklist screen had. Background first, our labels
         // on top of it.
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(guiGraphics);
 
         // Everything that scrolls lives inside this clip, so rows are cut off at the divider
         // instead of sliding over the fixed Back button.
@@ -259,7 +259,7 @@ public class AutoFishSConfigScreen extends Screen
 
         for (Entry e : entries)
         {
-            e.widget().extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+            e.widget().extractRenderState(guiGraphics);
         }
 
         guiGraphics.disableScissor();
@@ -275,7 +275,7 @@ public class AutoFishSConfigScreen extends Screen
         if (maxScroll <= 0) return false;
 
         int before = scrollOffset;
-        scrollOffset = Mth.clamp(scrollOffset - (int) Math.round(scrollY) * 15, 0, maxScroll);
+        scrollOffset = Math.clamp(scrollOffset - (int) Math.round(scrollY) * 15, 0, maxScroll);
         if (scrollOffset != before)
         {
             layout();
@@ -330,7 +330,7 @@ public class AutoFishSConfigScreen extends Screen
     @Override
     public void onClose()
     {
-        this.minecraft.setScreen(parent);
+        this.minecraft.gui.setScreen(parent);
     }
 
     @Override
