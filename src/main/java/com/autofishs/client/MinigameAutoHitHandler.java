@@ -181,7 +181,7 @@ public final class MinigameAutoHitHandler
         List<ActiveSweetSpot> targetable = new ArrayList<>();
         for (ActiveSweetSpot spot : spots)
         {
-            if (isTargetable(spot)) targetable.add(spot);
+            if (isTargetable(spot) && StarcatcherCompat.canHit(screen, spot)) targetable.add(spot);
         }
 
         // 2. Treasure focus: if any treasure spot is present, aim only at treasure spots.
@@ -204,13 +204,14 @@ public final class MinigameAutoHitHandler
             // Only hit when the pointer is near the center of the closest targetable sweet spot.
             ActiveSweetSpot best = findClosestSpot(targetable, pointerPos);
             if (best == null) return false;
-            return isNearCenter(pointerPos, best, AutoFishSConfig.PERFECT_LEEWAY.get());
+            int width = StarcatcherCompat.hitbox(screen, best);
+            return width >= 2 && AutoHitMath.isNearCenter(pointerPos, best.pos, width, AutoFishSConfig.PERFECT_LEEWAY.get());
         }
 
         // AUTO: hit when the pointer overlaps any targetable sweet spot (same check starcatcher uses to score a hit).
         for (ActiveSweetSpot spot : targetable)
         {
-            if (FishingMinigameScreen.doDegreesOverlapWithLeeway(pointerPos, spot.pos, spot.thickness / 2))
+            if (FishingMinigameScreen.doDegreesOverlapWithLeeway(pointerPos, spot.pos, StarcatcherCompat.hitbox(screen, spot) / 2))
                 return true;
         }
         return false;
@@ -281,7 +282,7 @@ public final class MinigameAutoHitHandler
         int bestDist = Integer.MAX_VALUE;
         for (ActiveSweetSpot spot : spots)
         {
-            int dist = angularDistance(pointerPos, spot.pos);
+            int dist = AutoHitMath.angularDistance(pointerPos, spot.pos);
             if (dist < bestDist)
             {
                 bestDist = dist;
@@ -289,32 +290,5 @@ public final class MinigameAutoHitHandler
             }
         }
         return closest;
-    }
-
-    /**
-     * PERFECT gate: the pointer must sit near the spot's center, but never outside the window the
-     * host actually scores.
-     * <p>
-     * Starcatcher only registers a hit while {@code |Δ| < spot.thickness / 2} — strict comparison,
-     * integer division (see {@code FishingMinigameScreen.doDegreesOverlapWithLeeway}, which
-     * {@code inputPressed()} calls with {@code ass.thickness / 2}). The configured leeway is
-     * therefore clamped into that window. Without the clamp a leeway wider than the spot's half
-     * width makes every press fall outside the spot: {@code inputPressed()} finds nothing to hit
-     * and applies the miss penalty ({@code progress -= penalty}). Thin spots are the worst case —
-     * {@code THIN} has thickness 15, i.e. a real window of |Δ| &lt; 7.
-     */
-    private static boolean isNearCenter(float pointerPos, ActiveSweetSpot spot, int configuredLeeway)
-    {
-        int halfWidth = spot.thickness / 2;
-        int effective = Math.min(configuredLeeway, Math.max(0, halfWidth - 1));
-        return angularDistance(pointerPos, spot.pos) <= effective;
-    }
-
-    /** Shortest unsigned angular distance between two degree values, in [0, 180]. */
-    private static int angularDistance(float a, float b)
-    {
-        float diff = Math.abs((a % 360f + 360f) % 360f - (b % 360f + 360f) % 360f);
-        if (diff > 180f) diff = 360f - diff;
-        return Math.round(diff);
     }
 }

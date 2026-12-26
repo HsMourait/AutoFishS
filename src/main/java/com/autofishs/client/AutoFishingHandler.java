@@ -72,8 +72,8 @@ public final class AutoFishingHandler
 
         if (reelCooldown > 0) reelCooldown--;
 
-        // 1. Auto-reel on bite: Starcatcher bobber STATE == 3, or vanilla hook DATA_BITING.
-        boolean biting = (starcatcherBobber != null && isStarcatcherBiting(starcatcherBobber))
+        // 1. Auto-reel on bite: Starcatcher bite signal, or vanilla hook DATA_BITING.
+        boolean biting = (starcatcherBobber != null && StarcatcherCompat.isBiting(starcatcherBobber))
                 || (vanillaHook != null && isVanillaBiting(vanillaHook));
         if (AutoFishSConfig.ENABLE_AUTO_REEL.get() && biting && reelCooldown <= 0)
         {
@@ -122,11 +122,6 @@ public final class AutoFishingHandler
         return null;
     }
 
-    private static boolean isStarcatcherBiting(FishingBobEntity bobber)
-    {
-        // FishHookState.BITING is synced as STATE == 3.
-        return bobber.getEntityData().get(FishingBobEntity.STATE) == 3;
-    }
 
     private static FishingHook findVanillaHook(Minecraft mc)
     {
