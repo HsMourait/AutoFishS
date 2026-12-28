@@ -29,7 +29,7 @@ import java.util.Map;
  */
 public final class MinigameAutoHitHandler
 {
-    /** Whether auto-hit works while the player is in an active Starcatcher tournament. */
+    /** Whether fishing automation is allowed during a Starcatcher tournament. */
     public static final boolean ALLOW_IN_TOURNAMENT = false;
 
     /**
@@ -96,6 +96,11 @@ public final class MinigameAutoHitHandler
 
     private MinigameAutoHitHandler() {}
 
+    static boolean tournamentBlocksAutomation()
+    {
+        return !ALLOW_IN_TOURNAMENT && TournamentLayer.tournament != null;
+    }
+
     public static void tick()
     {
         Minecraft mc = Minecraft.getInstance();
@@ -106,6 +111,13 @@ public final class MinigameAutoHitHandler
             lastScreen = null;
             blacklistApplied = false;
             assistState = AssistState.DISABLED;
+            return;
+        }
+
+        if (tournamentBlocksAutomation())
+        {
+            hitCooldown = 0;
+            assistState = AssistState.TOURNAMENT;
             return;
         }
 
@@ -124,13 +136,6 @@ public final class MinigameAutoHitHandler
             return;
         }
 
-        // Eligibility gates. The tournament one stays a source constant on purpose: it must not
-        // be flippable from the config file or the config screen.
-        if (!ALLOW_IN_TOURNAMENT && TournamentLayer.tournament != null)
-        {
-            assistState = AssistState.TOURNAMENT;
-            return;
-        }
         if (!isUncaughtFishAllowed(mc.player, screen))
         {
             assistState = AssistState.UNCAUGHT;
