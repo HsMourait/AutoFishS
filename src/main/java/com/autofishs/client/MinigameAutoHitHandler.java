@@ -9,7 +9,6 @@ import com.wdiscute.starcatcher.data.attachments.FishingGuideAttachment;
 import com.wdiscute.starcatcher.registry.sweetspotbehaviour.FreezeSweetSpotBehaviour;
 import com.wdiscute.starcatcher.registry.sweetspotbehaviour.TntSweetSpotBehaviour;
 import com.wdiscute.starcatcher.registry.sweetspotbehaviour.TreasureSweetSpotBehaviour;
-import com.wdiscute.starcatcher.tournament.TournamentLayer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -98,7 +97,7 @@ public final class MinigameAutoHitHandler
 
     static boolean tournamentBlocksAutomation()
     {
-        return !ALLOW_IN_TOURNAMENT && TournamentLayer.tournament != null;
+        return !ALLOW_IN_TOURNAMENT && StarcatcherCompat.inTournament();
     }
 
     public static void tick()
@@ -179,7 +178,7 @@ public final class MinigameAutoHitHandler
 
     private static boolean shouldHit(FishingMinigameScreen screen)
     {
-        float pointerPos = screen.getHandlePosPrecise();
+        float pointerPos = StarcatcherCompat.pointerPosition(screen);
         List<ActiveSweetSpot> spots = screen.getActiveSweetSpots();
 
         // 1. Only consider spots we are allowed to hit (skip negative spots unless enabled).

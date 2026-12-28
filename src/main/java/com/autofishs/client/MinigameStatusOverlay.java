@@ -93,7 +93,7 @@ public final class MinigameStatusOverlay
         if (spots.isEmpty())
             return null;
 
-        float pointerPos = screen.getHandlePosPrecise();
+        float pointerPos = StarcatcherCompat.pointerPosition(screen);
         float closest = Float.MAX_VALUE;
         for (ActiveSweetSpot spot : spots)
         {

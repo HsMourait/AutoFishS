@@ -6,12 +6,54 @@ import com.wdiscute.starcatcher.minigame.ActiveSweetSpot;
 import com.wdiscute.starcatcher.minigame.FishingMinigameScreen;
 import net.minecraft.network.syncher.EntityDataAccessor;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
 /** Resolve only the changing Starcatcher members, once per client. */
 final class StarcatcherCompat
 {
     private StarcatcherCompat() {}
+
+    private static final Field TOURNAMENT = resolveTournament();
+    private static final Method PRECISE = resolvePointer();
+
+    private static Field resolveTournament()
+    {
+        for (String name : new String[]{"TournamentLayer", "TournamentOverlay"})
+        {
+            try
+            {
+                return Class.forName("com.wdiscute.starcatcher.tournament." + name, false,
+                        StarcatcherCompat.class.getClassLoader()).getField("tournament");
+            }
+            catch (ClassNotFoundException | NoSuchFieldException ignored) { /* Renamed during SC3. */ }
+        }
+        AutoFishS.LOGGER.warn("Cannot check Starcatcher tournament state, suspending automation");
+        return null;
+    }
+
+    static boolean inTournament()
+    {
+        if (TOURNAMENT == null) return true;
+        try { return TOURNAMENT.get(null) != null; }
+        catch (IllegalAccessException inaccessible) { return true; }
+    }
+
+    private static Method resolvePointer()
+    {
+        try { return FishingMinigameScreen.class.getMethod("getHandlePosPrecise"); }
+        catch (NoSuchMethodException legacy) { return null; }
+    }
+
+    static float pointerPosition(FishingMinigameScreen screen)
+    {
+        if (PRECISE != null)
+        {
+            try { return (float) PRECISE.invoke(screen); }
+            catch (ReflectiveOperationException ignored) { /* Use the last tick's position. */ }
+        }
+        return screen.handlePos;
+    }
 
     private static final EntityDataAccessor<?> BITE = resolveBite();
     private static final Method HITBOX = resolveHitbox();
