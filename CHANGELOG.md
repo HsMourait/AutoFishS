@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.7.1] - 2026-12-28
+
+### 修复
+- 捕星者锦标赛期间不再自动放弃黑名单鱼，也不会自动收竿、续抛或点击小游戏钓点。此限制同样适用于 Fishing Overhaul 的自动命中。
+- 收起鱼竿、关闭自动抛竿或进入比赛时，取消排队中的续抛。重新启用后，即使上次的浮漂还在，也要手动抛出新一竿才会恢复续抛。
+
+### Fixed
+- Starcatcher tournaments now suspend blacklist skips, auto-reel, auto-cast and automatic hits, including Fishing Overhaul hits. Tournament catches stay under player control.
+- Putting away the rod, turning off auto-cast or entering a tournament cancels any pending cast. Returning to an existing bobber no longer starts a new casting cycle. Cast manually to resume.
+
+### Tests
+- Added regression tests for the first cast, interrupted sessions, reel cooldown and repeated catches.
+
 ## [0.7.0] - Unreleased
 
 - Target Minecraft 1.21.1 (NeoForge) with Starcatcher [3,7). Default host is 6.2.
