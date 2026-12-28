@@ -36,7 +36,7 @@ public class ClientEvents
     @SubscribeEvent
     public static void onScreenRender(ScreenEvent.Render.Post event)
     {
-        if (event.getScreen() instanceof FishingMinigameScreen screen)
+        if (event.getScreen() instanceof FishingMinigameScreen screen && !screen.isSettingsScreen())
             MinigameStatusOverlay.render(event.getGuiGraphics(), screen);
     }
 

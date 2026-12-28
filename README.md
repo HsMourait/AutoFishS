@@ -8,7 +8,7 @@ AutoFishS is a client-side fishing assistant for Starcatcher. **You make the fir
 
 | Minecraft | Loader | Starcatcher | AutoFishS JAR |
 | --- | --- | --- | --- |
-| 26.4 | NeoForge | 5.x | `autofishs-0.7.1-mc26.4-neoforge-sc5.jar` |
+| 26.4 | NeoForge | 5.x | `autofishs-0.7.2-mc26.4-neoforge-sc5.jar` |
 
 Install the matching Starcatcher release and its dependencies first. Put one matching AutoFishS JAR in your client's `mods/` folder. On multiplayer servers, check that the rules allow automated fishing.
 
