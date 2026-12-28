@@ -14,14 +14,17 @@ final class RecastTracker
         delay = 0;
     }
 
-    boolean tick(boolean sessionActive, boolean cooldownOver)
+    boolean tick(boolean hasBobber, boolean inMinigame, boolean cooldownOver)
     {
+        // A minigame can outlive a cast, but opening a screen alone is not a cast.
+        if (!hasBobber && inMinigame) return false;
+
         if (phase == Phase.WAIT_FOR_IDLE)
         {
-            if (!sessionActive) phase = Phase.IDLE;
+            if (!hasBobber) phase = Phase.IDLE;
             return false;
         }
-        if (sessionActive)
+        if (hasBobber)
         {
             phase = Phase.FISHING;
             return false;

@@ -69,11 +69,10 @@ public final class AutoFishingHandler
         boolean autoCast = holdingRod && AutoFishSConfig.ENABLE_AUTO_CAST.get();
         if (!autoCast) RECAST.reset();
 
-        // Screen guard: only act when no screen is open, or the Starcatcher fishing minigame is open.
-        if (mc.screen != null && !(mc.screen instanceof FishingMinigameScreen))
-            return;
+        var screen = mc.screen;
+        boolean inMinigame = screen instanceof FishingMinigameScreen game && !game.isSettingsScreen();
+        if (screen != null && !inMinigame) return;
 
-        boolean inMinigame = mc.screen instanceof FishingMinigameScreen;
         FishingBobEntity starcatcherBobber = findLocalBobber(mc);
         FishingHook vanillaHook = findVanillaHook(mc);
 
@@ -88,8 +87,8 @@ public final class AutoFishingHandler
             reelCooldown = REEL_COOLDOWN;
         }
 
-        boolean sessionActive = inMinigame || starcatcherBobber != null || vanillaHook != null;
-        if (autoCast && RECAST.tick(sessionActive, reelCooldown <= 0))
+        boolean hasBobber = starcatcherBobber != null || vanillaHook != null;
+        if (autoCast && RECAST.tick(hasBobber, inMinigame, reelCooldown <= 0))
         {
             KeyMapping.click(mc.options.keyUse.getKey());
             reelCooldown = REEL_COOLDOWN;
