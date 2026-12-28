@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.7.2] - Unreleased
+## [0.7.2] - 2026-12-28
 
 - 修复左下角状态面板只显示背景、黑名单标题不可见的问题。
 - Restored the status overlay text and blacklist title by supplying opaque ARGB colors.
