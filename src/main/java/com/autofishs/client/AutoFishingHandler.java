@@ -27,12 +27,9 @@ import java.lang.reflect.Modifier;
 public final class AutoFishingHandler
 {
     private static final int REEL_COOLDOWN = 12;
-    private static final int RECAST_DELAY = 20;
+    private static final RecastTracker RECAST = new RecastTracker();
 
     private static int reelCooldown = 0;
-    private static int recastDelay = 0;
-    private static boolean pendingRecast = false;
-    private static boolean hadSessionActive = false;
     private static Level lastLevel = null;
 
     // Vanilla FishingHook.DATA_BITING accessor, resolved reflectively (field name differs in prod).
@@ -46,7 +43,7 @@ public final class AutoFishingHandler
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null)
         {
-            hadSessionActive = false;
+            RECAST.reset();
             lastLevel = null;
             return;
         }
@@ -57,10 +54,20 @@ public final class AutoFishingHandler
         {
             lastLevel = mc.level;
             reelCooldown = 0;
-            recastDelay = 0;
-            pendingRecast = false;
-            hadSessionActive = false;
+            RECAST.reset();
         }
+
+        if (MinigameAutoHitHandler.tournamentBlocksAutomation())
+        {
+            RECAST.reset();
+            reelCooldown = 0;
+            return;
+        }
+
+        // Cancel even while a menu is open, including the auto-cast settings screen.
+        boolean holdingRod = holdsRod(mc);
+        boolean autoCast = holdingRod && AutoFishSConfig.ENABLE_AUTO_CAST.get();
+        if (!autoCast) RECAST.reset();
 
         // Screen guard: only act when no screen is open, or the Starcatcher fishing minigame is open.
         if (mc.screen != null && !(mc.screen instanceof FishingMinigameScreen))
@@ -75,40 +82,17 @@ public final class AutoFishingHandler
         // 1. Auto-reel on bite: Starcatcher bobber STATE == 3, or vanilla hook DATA_BITING.
         boolean biting = (starcatcherBobber != null && isStarcatcherBiting(starcatcherBobber))
                 || (vanillaHook != null && isVanillaBiting(vanillaHook));
-        if (AutoFishSConfig.ENABLE_AUTO_REEL.get() && biting && reelCooldown <= 0)
+        if (holdingRod && AutoFishSConfig.ENABLE_AUTO_REEL.get() && biting && reelCooldown <= 0)
         {
             KeyMapping.click(mc.options.keyUse.getKey());
             reelCooldown = REEL_COOLDOWN;
         }
 
-        // 2. Detect when a fishing session (bobber / hook / minigame) fully ends.
         boolean sessionActive = inMinigame || starcatcherBobber != null || vanillaHook != null;
-        if (hadSessionActive && !sessionActive)
+        if (autoCast && RECAST.tick(sessionActive, reelCooldown <= 0))
         {
-            pendingRecast = true;
-            recastDelay = RECAST_DELAY;
-        }
-        hadSessionActive = sessionActive;
-
-        // 3. Auto-cast after the previous session ends.
-        if (AutoFishSConfig.ENABLE_AUTO_CAST.get()
-                && holdsRod(mc)
-                && pendingRecast
-                && !inMinigame
-                && starcatcherBobber == null
-                && vanillaHook == null
-                && reelCooldown <= 0)
-        {
-            if (recastDelay > 0)
-            {
-                recastDelay--;
-            }
-            else
-            {
-                KeyMapping.click(mc.options.keyUse.getKey());
-                pendingRecast = false;
-                reelCooldown = REEL_COOLDOWN;
-            }
+            KeyMapping.click(mc.options.keyUse.getKey());
+            reelCooldown = REEL_COOLDOWN;
         }
     }
 
