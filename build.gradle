@@ -8,6 +8,7 @@ version = mod_version
 group = mod_group_id
 
 repositories {
+    mavenCentral()
     maven {
         name = "NeoBackports"
         url = "https://nikdo53.github.io/NeoBackports"
@@ -31,6 +32,9 @@ obfuscation {
 }
 
 dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
     // compile-time access to starcatcher classes (client-side only).
     // Sourced from the Modrinth maven (repository 'Modrinth' above); the mod* configurations
     // deobfuscate the production jar for us, so no local source checkout is required.
@@ -45,6 +49,10 @@ dependencies {
     modLocalRuntime "maven.modrinth:tiny-multiblock-lib:forge-1.20.1-${tiny_multiblock_lib_version}"
     modLocalRuntime "maven.modrinth:libtooltips:2.1-FORGE-1.20.1"
     modLocalRuntime "maven.modrinth:wds-selling-bin:1.4.3-FORGE-1.20.1"
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
 }
 
 base {
