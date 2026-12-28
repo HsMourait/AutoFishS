@@ -8,7 +8,7 @@ AutoFishS 是捕星者（Starcatcher）的客户端钓鱼助手。**第一竿由
 
 | Minecraft | 加载器 | Starcatcher | AutoFishS JAR |
 | --- | --- | --- | --- |
-| 26.4.1 | NeoForge | 5.x–6.x | `autofishs-0.7.1-mc26.4.1-neoforge-sc5-6.jar` |
+| 26.4.1 | NeoForge | 5.x–6.x | `autofishs-0.7.2-mc26.4.1-neoforge-sc5-6.jar` |
 
 先安装对应版本的捕星者及其前置，再把匹配的 AutoFishS JAR 放入客户端的 `mods/` 目录。只保留一个 AutoFishS。多人游戏中请先确认服务器允许自动钓鱼。
 

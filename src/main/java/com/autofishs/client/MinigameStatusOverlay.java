@@ -31,12 +31,12 @@ public final class MinigameStatusOverlay
     private static final int LINE = 10;
     private static final int BACKGROUND = 0x90101010;
 
-    private static final int COLOR_TEXT = 0xFFFFFF;
-    private static final int COLOR_READY = 0x55FF55;
-    private static final int COLOR_WAIT = 0xFFFF55;
-    private static final int COLOR_BLOCKED = 0xFF5555;
-    private static final int COLOR_IDLE = 0xAAAAAA;
-    private static final int COLOR_BRUTE = 0xCC66FF;
+    private static final int COLOR_TEXT = 0xFFFFFFFF;
+    private static final int COLOR_READY = 0xFF55FF55;
+    private static final int COLOR_WAIT = 0xFFFFFF55;
+    private static final int COLOR_BLOCKED = 0xFFFF5555;
+    private static final int COLOR_IDLE = 0xFFAAAAAA;
+    private static final int COLOR_BRUTE = 0xFFCC66FF;
 
     private MinigameStatusOverlay() {}
 

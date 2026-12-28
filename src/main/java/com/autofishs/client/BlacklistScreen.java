@@ -55,7 +55,7 @@ public class BlacklistScreen extends Screen
     private static final int BG_BLACKLISTED = 0xA0E04040;
     private static final int BG_HOVER = 0x60FFFFFF;
 
-    private static final int COLOR_TITLE = 0xFFFFFF;
+    private static final int COLOR_TITLE = 0xFFFFFFFF;
     private static final int COLOR_SUBTITLE = 0xFF9AA0A6;
 
     /** Registry-derived catches, cached so the screen still works when opened without a level. */
