@@ -281,7 +281,7 @@ public final class MinigameAutoHitHandler
         int bestDist = Integer.MAX_VALUE;
         for (ActiveSweetSpot spot : spots)
         {
-            int dist = angularDistance(pointerPos, spot.pos);
+            int dist = AutoHitMath.angularDistance(pointerPos, spot.pos);
             if (dist < bestDist)
             {
                 bestDist = dist;
@@ -305,16 +305,6 @@ public final class MinigameAutoHitHandler
      */
     private static boolean isNearCenter(float pointerPos, ActiveSweetSpot spot, int configuredLeeway)
     {
-        int halfWidth = spot.thickness / 2;
-        int effective = Math.min(configuredLeeway, Math.max(0, halfWidth - 1));
-        return angularDistance(pointerPos, spot.pos) <= effective;
-    }
-
-    /** Shortest unsigned angular distance between two degree values, in [0, 180]. */
-    private static int angularDistance(float a, float b)
-    {
-        float diff = Math.abs((a % 360f + 360f) % 360f - (b % 360f + 360f) % 360f);
-        if (diff > 180f) diff = 360f - diff;
-        return Math.round(diff);
+        return AutoHitMath.isNearCenter(pointerPos, spot.pos, spot.thickness, configuredLeeway);
     }
 }
