@@ -11,14 +11,14 @@ class RecastTrackerTest
 
     private void assertIdle()
     {
-        for (int i = 0; i < 60; i++) assertFalse(tracker.tick(false, true));
+        for (int i = 0; i < 60; i++) assertFalse(tracker.tick(false, false, true));
     }
 
     private void assertNextCatchRecastsOnce()
     {
-        assertFalse(tracker.tick(true, true));
-        for (int i = 0; i < 20; i++) assertFalse(tracker.tick(false, true));
-        assertTrue(tracker.tick(false, true));
+        assertFalse(tracker.tick(true, false, true));
+        for (int i = 0; i < 20; i++) assertFalse(tracker.tick(false, false, true));
+        assertTrue(tracker.tick(false, false, true));
         assertIdle();
     }
 
@@ -34,8 +34,8 @@ class RecastTrackerTest
     void switchingAwayOrDisablingCancelsPendingClick()
     {
         assertIdle();
-        tracker.tick(true, true);
-        tracker.tick(false, true);
+        tracker.tick(true, false, true);
+        tracker.tick(false, false, true);
         tracker.reset();
         assertIdle();
         assertNextCatchRecastsOnce();
@@ -45,22 +45,41 @@ class RecastTrackerTest
     void resumingWithAnOldBobberDoesNotStartAnotherChain()
     {
         assertIdle();
-        tracker.tick(true, true);
+        tracker.tick(true, false, true);
         tracker.reset();
-        assertFalse(tracker.tick(true, true));
+        assertFalse(tracker.tick(true, false, true));
         assertIdle();
         assertNextCatchRecastsOnce();
+    }
+
+    @Test
+    void openingAMinigameWithoutCastingCannotStartFishing()
+    {
+        assertIdle();
+        for (int i = 0; i < 30; i++) assertFalse(tracker.tick(false, true, true));
+        assertIdle();
+    }
+
+    @Test
+    void realCastWaitsForMinigameAfterBobberDisappears()
+    {
+        assertIdle();
+        assertFalse(tracker.tick(true, false, true));
+        for (int i = 0; i < 60; i++) assertFalse(tracker.tick(false, true, true));
+        for (int i = 0; i < 20; i++) assertFalse(tracker.tick(false, false, true));
+        assertTrue(tracker.tick(false, false, true));
+        assertIdle();
     }
 
     @Test
     void newCastSupersedesOldDelayAndWaitsForReelCooldown()
     {
         assertIdle();
-        tracker.tick(true, true);
-        for (int i = 0; i < 18; i++) assertFalse(tracker.tick(false, true));
-        assertFalse(tracker.tick(true, true));
-        for (int i = 0; i < 30; i++) assertFalse(tracker.tick(false, false));
-        for (int i = 0; i < 20; i++) assertFalse(tracker.tick(false, true));
-        assertTrue(tracker.tick(false, true));
+        tracker.tick(true, false, true);
+        for (int i = 0; i < 18; i++) assertFalse(tracker.tick(false, false, true));
+        assertFalse(tracker.tick(true, false, true));
+        for (int i = 0; i < 30; i++) assertFalse(tracker.tick(false, false, false));
+        for (int i = 0; i < 20; i++) assertFalse(tracker.tick(false, false, true));
+        assertTrue(tracker.tick(false, false, true));
     }
 }
