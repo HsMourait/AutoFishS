@@ -1,35 +1,48 @@
 # AutoFishS
 
-A fishing helper mod for Starcatcher.
+English · [简体中文](README_zh.md)
 
-## What it does
+AutoFishS is a client-side fishing assistant for Starcatcher. **You make the first cast.** AutoFishS can then reel in bites, cast again and optionally play the fishing minigame.
 
-- **Minigame auto-hit**: Automatically completes the QTE event.
-- **Auto-reel**: Reels in automatically when a fish bites.
-- **Auto-cast**: Casts again automatically after each catch.
-- **Fishing blacklist**: Don't want certain fish? Add them to the blacklist and the mod will skip them.
+## Installation
 
-## Controls
+| Minecraft | Loader | Starcatcher | AutoFishS JAR |
+| --- | --- | --- | --- |
+| 26.4 | NeoForge | 5.x | `autofishs-0.7.1-mc26.4-neoforge-sc5.jar` |
 
-- **F8**: open the settings screen.
-- **F7**: open the fishing blacklist (click a fish to toggle it).
+Install the matching Starcatcher release and its dependencies first. Put one matching AutoFishS JAR in your client's `mods/` folder. On multiplayer servers, check that the rules allow automated fishing.
 
-## Settings
+## Your first catch
 
-- **Minigame auto-hit**: on/off
-- **Auto-reel / Auto-cast**: on/off
-- **Hit interval (seconds)**: minimum wait between auto hits
-- **Mode**: `AUTO` = hit; `PERFECT` = aim for perfect
-- **Treasure focus**: focus treasure spots when present
-- **Click frozen/explosive spots**: off by default (they penalize progress / freeze the pointer)
-- **Fishing blacklist**: toggle in the F7 screen; red slots = blacklisted
+1. Press **F8** for settings. Auto-reel and auto-cast start enabled. **Minigame auto-hit starts disabled**, so you can play the minigame yourself.
+2. Cast manually. AutoFishS reels in when a fish bites and casts again about a second after the session ends. These two features also apply to vanilla rods.
+3. To stop, put away all rods in both hands or turn off auto-cast in F8. This cancels any pending cast. When you equip a rod or enable auto-cast again, cast manually to resume.
 
-## Compatibility
+**During Starcatcher tournaments**, AutoFishS suspends auto-hit, auto-reel, auto-cast and blacklist skips. Entering a tournament cancels any pending cast. Make the first cast yourself after the tournament.
 
-Minecraft 26.4 (NeoForge) · Starcatcher [5,6) · AutoFishS 0.7.0
+## Minigame settings
 
-Install one AutoFishS build and the matching Starcatcher release with its required dependencies. The default build targets Starcatcher 5.4. Run gradlew build with `-Pstarcatcher_version=<full Modrinth version>` to check a different host. Client gameplay still needs validation.
+| F8 setting | What it does |
+| --- | --- |
+| SC mode | `AUTO` clicks when the pointer enters an eligible spot. Choose `PERFECT` to wait until the pointer is closer to the center. |
+| Perfect leeway | Defaults to 6°. Try increasing it if the pointer often passes the center without triggering a hit. |
+| Hit interval | Minimum time between automatic hits. Defaults to one second. |
+| Treasure focus | Prioritizes treasure by default. Below half catch progress, other eligible spots become targets again. |
+| Frozen and explosive spots | Skips both by default. You can enable each type separately. |
+| Status overlay | Shows progress, angular distance to the nearest spot and why auto-hit is waiting. Enabled by default. |
 
-## Notes
+If you also have Fishing Overhaul installed, AutoFishS attempts to assist its minigame. Both minigames share the auto-hit toggle and interval. The separate FO mode targets critical zones by default.
 
-- Does not activate during **tournaments**, nor does it apply to fish you haven't **unlocked** yet. May affect vanilla fishing rod behavior.
+## Which fish need your input?
+
+**First catches.** By default, auto-hit works on uncaught fish only for the `trash`, `common` and `uncommon` rarities. Catch other fish manually once. Once a fish appears in your guide, its rarity no longer limits auto-hit.
+
+This rule applies only to Starcatcher minigame hits. To play every first catch yourself, set `allowOnUncaughtFish` to `false` in `config/autofishs-client.toml`. When it is `true`, edit `uncaughtFishRarities` to choose which rarities qualify.
+
+**Fish to skip.** Press **F7**, search for a fish and click its icon to blacklist it. A red slot marks a blocked fish. Click again to remove it. AutoFishS closes the minigame and gives up the catch for blacklisted fish **even when auto-hit is off**.
+
+## Build from source
+
+Use the JDK 25 toolchain and run `.\gradlew.bat build` on Windows or `./gradlew build` from the branch root. The default Starcatcher build is `5.4-NEOFORGE-26.4`. Find the JAR in `build/libs/`.
+
+[Changelog](CHANGELOG.md)

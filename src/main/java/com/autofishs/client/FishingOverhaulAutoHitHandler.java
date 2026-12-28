@@ -46,7 +46,7 @@ public final class FishingOverhaulAutoHitHandler
                 && initReflection()
                 && minigameClass.isInstance(mc.gui.screen());
 
-        if (!foMinigameOpen)
+        if (!foMinigameOpen || MinigameAutoHitHandler.tournamentBlocksAutomation())
         {
             hitCooldown = 0;
             lastScreen = null;
