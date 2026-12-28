@@ -69,7 +69,7 @@ public final class AutoFishingHandler
         boolean autoCast = holdingRod && AutoFishSConfig.ENABLE_AUTO_CAST.get();
         if (!autoCast) RECAST.reset();
 
-        var screen = mc.screen;
+        var screen = mc.gui.screen();
         boolean inMinigame = screen instanceof FishingMinigameScreen game && !game.isSettingsScreen();
         if (screen != null && !inMinigame) return;
 

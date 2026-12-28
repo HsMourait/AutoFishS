@@ -1,9 +1,9 @@
 # Changelog
 
-## [0.7.2] - Unreleased
+## [0.7.2] - 2026-12-28
 
-- 修复左下角状态面板只显示背景、黑名单标题不可见的问题。
-- Restored the status overlay text and blacklist title by supplying opaque ARGB colors.
+- 新增 Minecraft 26.2 NeoForge 支持。捕星者 3.x 至 6.x 共用一个安装包。
+- Added Minecraft 26.2 support on NeoForge. One JAR covers Starcatcher 3.x through 6.x.
 - 捕星者设置预览不再触发自动命中、黑名单或状态面板。仅在检测到自己的浮漂后续抛，单独打开小游戏不会触发抛竿。
 - Excluded the settings preview from fishing assistance. Recasting now requires a local bobber, so opening a standalone minigame cannot start a cast.
 

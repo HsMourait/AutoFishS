@@ -105,7 +105,7 @@ public final class MinigameAutoHitHandler
     {
         Minecraft mc = Minecraft.getInstance();
 
-        if (!(mc.screen instanceof FishingMinigameScreen screen) || screen.isSettingsScreen())
+        if (!(mc.gui.screen() instanceof FishingMinigameScreen screen) || screen.isSettingsScreen())
         {
             hitCooldown = 0;
             lastScreen = null;

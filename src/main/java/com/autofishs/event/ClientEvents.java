@@ -46,12 +46,12 @@ public class ClientEvents
 
         if (AutoFishSKeybindings.OPEN_CONFIG.consumeClick())
         {
-            mc.setScreen(new AutoFishSConfigScreen(null));
+            mc.gui.setScreen(new AutoFishSConfigScreen(null));
         }
 
         if (AutoFishSKeybindings.OPEN_BLACKLIST.consumeClick())
         {
-            mc.setScreen(new BlacklistScreen(null));
+            mc.gui.setScreen(new BlacklistScreen(null));
         }
     }
 }

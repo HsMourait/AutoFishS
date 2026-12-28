@@ -1,7 +1,7 @@
 plugins {
     id 'idea'
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev' version '2.0.151'
 }
 
 version = mod_version
@@ -19,12 +19,12 @@ base {
 }
 
 // The release artifact carries the Minecraft, loader, and Starcatcher API line in its name.
-// Example: autofishs-<version>-mc26.1.2-neoforge-sc3.jar
+// Example: autofishs-<version>-mc26.2-neoforge-sc3.jar
 tasks.named('jar', Jar).configure {
     archiveClassifier = "mc${minecraft_version}-${loader_id}-sc${starcatcher_api_major}"
 }
 
-// Minecraft 26.1.2 runs on Java 25.
+// Minecraft 26.2 runs on Java 25.
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
