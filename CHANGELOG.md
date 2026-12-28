@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.2] - Unreleased
+
+- 捕星者设置预览不再触发自动命中、黑名单或状态面板。仅在检测到自己的浮漂后续抛，单独打开小游戏不会触发抛竿。
+- Excluded the settings preview from fishing assistance. Recasting now requires a local bobber, so opening a standalone minigame cannot start a cast.
+- 1.21.1 主线默认使用捕星者 6.4 编译，保留既有兼容范围。
+- Updated the default Starcatcher build to 6.4 without changing the supported version range.
+
 ## [0.7.1] - 2026-12-28
 
 ### 修复

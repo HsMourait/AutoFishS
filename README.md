@@ -8,7 +8,7 @@ AutoFishS is a client-side fishing assistant for Starcatcher. **You make the fir
 
 | Minecraft | Loader | Starcatcher | AutoFishS JAR |
 | --- | --- | --- | --- |
-| 1.21.1 | NeoForge | 3.x–6.x | `autofishs-0.7.1-mc1.21.1-neoforge-sc3-6.jar` |
+| 1.21.1 | NeoForge | 3.x–6.x | `autofishs-0.7.2-mc1.21.1-neoforge-sc3-6.jar` |
 
 Install the matching Starcatcher release and its dependencies first. Put one matching AutoFishS JAR in your client's `mods/` folder. On multiplayer servers, check that the rules allow automated fishing.
 
@@ -43,6 +43,6 @@ This rule applies only to Starcatcher minigame hits. To play every first catch y
 
 ## Build from source
 
-Use the JDK 21 toolchain and run `.\gradlew.bat build` on Windows or `./gradlew build` from the branch root. The default Starcatcher build is `6.2-NEOFORGE-1.21.1`. Find the JAR in `build/libs/`.
+Use the JDK 21 toolchain and run `.\gradlew.bat build` on Windows or `./gradlew build` from the branch root. The default Starcatcher build is `6.4-NEOFORGE-1.21.1`. Find the JAR in `build/libs/`.
 
 [Changelog](CHANGELOG.md)
